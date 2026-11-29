@@ -222,7 +222,7 @@ public static class Level03Art
 
     // ---------------------------------------------------------------- Rótulos pintados a mano (blanco sobre transparente; el color lo da el material)
 
-    public static Texture2D SignTexture(string text, int drip)
+    public static Texture2D SignTexture(string text, int drip, string prefix = "L3_")
     {
         const int cell = 22;
         string label = text.ToUpper();
@@ -234,7 +234,7 @@ public static class Level03Art
             float x = c.R(cell, w - cell), y0 = (drip * 2 + 2) * cell + c.R(0, 3) * cell;
             c.Line(new Vector2(x, y0), new Vector2(x + c.R(-3, 3), y0 - c.R(1, drip * 2) * cell), cell * 0.16f, Color.white, 0.8f, 0.9f);
         }
-        string path = Dir + "L3_Sign_" + System.Text.RegularExpressions.Regex.Replace(label, "[^A-Z0-9]", "_") + ".png";
+        string path = Dir + prefix + "Sign_" + System.Text.RegularExpressions.Regex.Replace(label, "[^A-Z0-9]", "_") + ".png";
         BuildKit.EnsureFolder("Assets/_Project/Art", "Textures");
         Texture2D t = c.ToTexture();
         System.IO.File.WriteAllBytes(path, t.EncodeToPNG());

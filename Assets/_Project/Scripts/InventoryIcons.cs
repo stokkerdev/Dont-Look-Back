@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum ItemIcon { Generic, Key, Flashlight }
+public enum ItemIcon { Generic, Key, Flashlight, HumanHead }
 
 // Iconos del inventario dibujados por código (sin imágenes externas): formas geométricas suavizadas
 // con sombra y degradado metálico. Se generan una sola vez y se guardan.
@@ -19,6 +19,7 @@ public static class InventoryIcons
         {
             case ItemIcon.Key: return Cached("key", PaintKey);
             case ItemIcon.Flashlight: return Cached("flashlight", PaintFlashlight);
+            case ItemIcon.HumanHead: return FromResources("Icons/cabeza_humana");
             default: return Cached("generic", PaintGeneric);
         }
     }
@@ -60,6 +61,20 @@ public static class InventoryIcons
             grain.Apply();
             return grain;
         }
+    }
+
+    // Icono hecho con una imagen: PNG en Assets/_Project/Resources/Icons (fondo transparente). Si falta, usa el genérico.
+    static Texture2D FromResources(string path)
+    {
+        if (cache.TryGetValue(path, out Texture2D tex) && tex != null) return tex;
+        tex = Resources.Load<Texture2D>(path);
+        if (tex == null)
+        {
+            Debug.LogWarning("InventoryIcons: no se encontró Resources/" + path + ".png, se usa el icono genérico.");
+            return Get(ItemIcon.Generic);
+        }
+        cache[path] = tex;
+        return tex;
     }
 
     static Texture2D Cached(string key, Painter painter)

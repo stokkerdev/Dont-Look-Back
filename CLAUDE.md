@@ -262,6 +262,8 @@ Es preferible terminar tres o cuatro niveles bien diseñados que diez vacíos. E
 
 - **Screamers en Niveles 2 y 3:** `Assets/_Project/Editor/ScreamerKit.cs` define una tabla de triggers por nivel (6 en cada uno, `Spot`), todos `LookBackEncounter` modo **Confront** (respiración detrás + el demonio aparece 5 m delante; mirar al demonio es seguro, girar más de 120° o moverse más de 0,4 m te atrapa) con un `Jumpscare` compartido con el demonio, bajo un objeto `Horror`. El Nivel 1 también usa Confront en sus 3 encuentros de respiración. `Jumpscare.targetHeight` (2,3 m) ajusta la escala del demonio y `standOnGround` apoya la base del modelo (no su pivote) en el suelo. Materiales del demonio convertidos a URP/Lit. Los builders de Nivel 2 y 3 lo llaman al generar la escena; para escenas ya guardadas están los menús **Don't Look Back > Añadir screamers a Nivel 2 / Nivel 3 (escena guardada)** (idempotentes: recrean `Horror`). Sin verificar en Unity.
 
+- **Cajón siniestro (Nivel 2, almacén):** el objeto `cajon_siniestro` lleva `HeadDrawer` (usa `Interactable`): cada E añade una `cabeza_humana` apilable al inventario (descripción en el catálogo de `Inventory`: «Parece ser la cabeza de un paciente psiquiátrico.») y la primera vez desactiva a `peter_siniestro` (cierra antes su cuadro de `DialogoNPC`). Al morir se reinicia con el nivel. Sin verificar en Unity.
+
 ## 17b. Lore y dirección visual (referencia: Outlast / Amnesia, con identidad propia)
 
 DON'T LOOK BACK es terror psicológico en primera persona en un **hospital psiquiátrico abandonado**.

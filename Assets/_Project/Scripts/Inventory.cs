@@ -49,6 +49,13 @@ public static class Inventory
             hint = "H  ·  curarte",
             icon = ItemIcon.Generic
         },
+        ["cabeza_humana"] = new ItemInfo
+        {
+            name = "Cabeza humana",
+            description = "Parece ser la cabeza de un paciente psiquiátrico.",
+            hint = "",
+            icon = ItemIcon.Generic
+        },
         ["llave_escalera"] = new ItemInfo
         {
             name = "Llave de la reja",

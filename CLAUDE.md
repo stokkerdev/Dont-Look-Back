@@ -264,6 +264,8 @@ Es preferible terminar tres o cuatro niveles bien diseñados que diez vacíos. E
 
 - **Cajón siniestro (Nivel 2, almacén):** el objeto `cajon_siniestro` lleva `HeadDrawer` (usa `Interactable`): cada E añade una `cabeza_humana` apilable al inventario (descripción en el catálogo de `Inventory`: «Parece ser la cabeza de un paciente psiquiátrico.») y la primera vez desactiva a `peter_siniestro` (cierra antes su cuadro de `DialogoNPC`). Al morir se reinicia con el nivel. Sin verificar en Unity.
 
+- **Enfermero que se golpea la cabeza (Nivel 2, final del pasillo de aislamiento):** `enfermero_cabeza_pared` (modelo `enfermero.fbx`, animación de reposo `idleDemon.controller` = Old Man Idle) lleva `WallHeadBanger`, que tras cada fotograma inclina columna, pecho, cuello y cabeza hacia la pared en ciclos (se echa atrás, golpea, rebota; `peakAngle`, `backAngle`, `cycleSeconds`, `hitSound` opcional sin sonido asignado). No es una animación importada: no hay clip de golpes en el proyecto. Posición (18,5 / 0 / 5), mirando al oeste; puede requerir ajustar la distancia a la pared en Unity. Sin verificar en Unity.
+
 ## 17b. Lore y dirección visual (referencia: Outlast / Amnesia, con identidad propia)
 
 DON'T LOOK BACK es terror psicológico en primera persona en un **hospital psiquiátrico abandonado**.
